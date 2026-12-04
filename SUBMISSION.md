@@ -4,11 +4,11 @@ Problem Number & Title: Problem 4 –VoiceGuard: Voice-Call Security Gateway
 Candidate Name: Valluri Tejaswi
 Institution & Roll Identifier: VIT-AP 23BCE8513
 GitHub Repository Link:https://github.com/Tejaswi-1803/voiceguard
-Target Commit Hash: 
+Target Commit Hash: 15247274a3e4b99c9c73cdda25c3937cda9cf495
 
  1. Problem Definition
 
-Voice-call systems exchange a stream of events (call started, transcript chunk, call ended). Those events can carry sensitive content such as emails, phone numbers, passwords, API keys, or risky code. A gateway must inspect each event, decide whether to **allow, block, or mask** it, and keep a trustworthy record of what happened, without ever storing the secret it detected. Events must also arrive in a valid order, so a call cannot, for example, produce content after it has ended.
+Voice-call systems exchange a stream of events (call started, transcript chunk, call ended). Those events can carry sensitive content such as emails, phone numbers, passwords, API keys, or risky code. A gateway must inspect each event, decide whether to allow, block, or mask it, and keep a trustworthy record of what happened, without ever storing the secret it detected. Events must also arrive in a valid order, so a call cannot, for example, produce content after it has ended.
 
 VoiceGuard is a simulator of that gateway: an operator submits voice events, and the system enforces policy and shows the results on a dashboard.
 
@@ -21,7 +21,7 @@ Use case: a security operator wants to stop an agent or caller from leaking an A
 3. Events are posted to `/events`. The gateway validates sequence and state, scans content, and returns a decision.
 4. The Call/Event monitor polls the backend and shows each call with expandable details.
 5. The operator reviews the audit history, filters or searches it, and exports CSV.
-6. Before changing a policy for real, they use **Dry Run**, which records the simulated decision without enforcing it.
+6. Before changing a policy for real, they use Dry Run, which records the simulated decision without enforcing it.
 
 Trade-offs and rationale
 - Policy-driven actions over hard-coded rules: operators can change behaviour without a redeploy.
@@ -39,7 +39,7 @@ Formulation.Each event is processed as a decision function: decision = f(event, 
 
 Components
 - FastAPI exposes `/health`, `/events`, `/calls/{call_id}`, `/audit`, plus policy endpoints; chosen for typed request validation and low overhead.
-- Detection layer covers email, phone, password, API-key, sensitive-information, risky-code and vulnerability-like patterns. [Confirm: regex-based pattern matching.] Scanning is linear in content length, which suits short transcript events.
+- Detection layer covers email, phone, password, API-key, sensitive-information, risky-code and vulnerability-like patterns.  Scanning is linear in content length, which suits short transcript events.
 - SQLite stores calls, audit records and metrics, so analytics survive restarts.
 - Docker Compose  gives a reproducible run, bound to `127.0.0.1:8000` so the demo is not exposed publicly.
 
