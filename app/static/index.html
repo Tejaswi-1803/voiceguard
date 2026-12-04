@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <meta
+      name="description"
+      content="VoiceGuard – AI Voice Agent Safety & Invariant Verification Framework."
+    >
+    <title>VoiceGuard – AI Voice Agent Safety &amp; Invariant Verification Framework</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#gateway-overview" aria-label="VoiceGuard dashboard">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span class="brand-copy">
+            <strong>VOICEGUARD</strong>
+            <small>SECURITY PLATFORM</small>
+          </span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav">
+          <a class="nav-link is-active" href="#gateway-overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#gateway-monitoring">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            <span>Live Monitoring</span>
+          </a>
+          <a class="nav-link" href="#calls">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Calls</span>
+          </a>
+          <a class="nav-link" href="#gateway-audit">
+            <span class="nav-icon" aria-hidden="true">≡</span>
+            <span>Audit Logs</span>
+          </a>
+          <a class="nav-link" href="#policies">
+            <span class="nav-icon" aria-hidden="true">◇</span>
+            <span>Security Policies</span>
+          </a>
+          <a class="nav-link" href="#gateway-analytics">
+            <span class="nav-icon" aria-hidden="true">▥</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <p class="nav-label nav-label-spaced">SYSTEM</p>
+        <nav class="primary-nav">
+          <a class="nav-link" href="#health">
+            <span class="nav-icon" aria-hidden="true">⌁</span>
+            <span>System Health</span>
+          </a>
+          <a class="nav-link" href="#settings">
+            <span class="nav-icon" aria-hidden="true">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-status-dot" aria-hidden="true"></span>
+          <span>Local simulation environment</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="page-heading">
+            <p class="eyebrow">VOICE AGENT SAFETY / OVERVIEW</p>
+            <h1>VOICEGUARD SECURITY CENTER</h1>
+            <p class="page-subtitle">AI Voice Agent Safety &amp; Invariant Verification Framework</p>
+          </div>
+          <div class="header-tools">
+            <div class="system-online is-checking" id="system-status" role="status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Checking system</span>
+            </div>
+            <span class="header-time" id="current-time">--</span>
+            <button class="button button-secondary" id="refresh-all" type="button">
+              <span aria-hidden="true">↻</span>
+              Refresh
+            </button>
+          </div>
+        </header>
+
+        <div class="connection-banner" id="connection-message" role="status" hidden></div>
+
+        <div class="gateway-toast" id="gateway-toast" role="status" aria-live="polite" hidden></div>
+
+        <section class="gateway-page" id="gateway-overview" aria-labelledby="gateway-overview-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SECURITY OVERVIEW</p>
+              <h2 id="gateway-overview-title">Gateway posture</h2>
+            </div>
+            <span class="data-scope" id="gateway-updated">Loading persisted gateway data…</span>
+          </div>
+
+          <div class="gateway-metrics-grid" aria-label="Gateway security metrics">
+            <article class="metric-card">
+              <div class="metric-topline"><span>Attacks detected</span><span class="metric-icon accent-red" aria-hidden="true">⌁</span></div>
+              <p class="metric-value" id="gateway-attacks-detected">—</p>
+              <p class="metric-note">Credential, code and vulnerability detections</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline"><span>Attacks blocked</span><span class="metric-icon accent-orange" aria-hidden="true">⊘</span></div>
+              <p class="metric-value" id="gateway-attacks-blocked">—</p>
+              <p class="metric-note">Actual block actions, excluding dry runs</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline"><span>Sensitive detections</span><span class="metric-icon accent-purple" aria-hidden="true">◈</span></div>
+              <p class="metric-value" id="gateway-sensitive-detections">—</p>
+              <p class="metric-note">Matched personal data and credentials</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline"><span>Information masked</span><span class="metric-icon accent-blue" aria-hidden="true">◌</span></div>
+              <p class="metric-value" id="gateway-masked-information">—</p>
+              <p class="metric-note">Applied mask actions, excluding simulations</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline"><span>Active policies</span><span class="metric-icon accent-green" aria-hidden="true">◇</span></div>
+              <p class="metric-value" id="gateway-active-policies">—</p>
+              <p class="metric-note">Enabled persisted detection rules</p>
+            </article>
+            <article class="metric-card threat-metric-card">
+              <div class="metric-topline"><span>Threat score</span><span class="metric-icon accent-orange" aria-hidden="true">◉</span></div>
+              <p class="metric-value" id="gateway-threat-metric">—</p>
+              <p class="metric-note">Calculated from detections in the last 24 hours</p>
+            </article>
+          </div>
+
+          <div class="gateway-overview-grid">
+            <section class="panel gateway-threat-panel" aria-labelledby="gateway-threat-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">RISK SIGNAL</p>
+                  <h2 id="gateway-threat-title">Current threat score</h2>
+                </div>
+                <span class="threat-level" id="gateway-threat-level">Loading</span>
+              </div>
+              <div class="gateway-gauge-layout">
+                <div class="gateway-gauge" role="img" aria-label="Threat score loading">
+                  <svg viewBox="0 0 200 116" aria-hidden="true">
+                    <path class="gauge-track-path" d="M 22 103 A 78 78 0 0 1 178 103"></path>
+                    <path class="gauge-score-path" id="gateway-threat-arc" d="M 22 103 A 78 78 0 0 1 178 103"></path>
+                  </svg>
+                  <strong id="gateway-threat-score">—</strong>
+                  <span>OUT OF 100</span>
+                </div>
+                <p class="gauge-explanation">A rolling 24-hour score uses configured event severity. Dry-run events do not change the score.</p>
+              </div>
+            </section>
+
+            <section class="panel zero-click-panel" aria-labelledby="zero-click-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">ZERO-CLICK GUARD</p>
+                  <h2 id="zero-click-title">Attack prevention</h2>
+                </div>
+                <span class="monitoring-state is-stopped" id="zero-click-status"><span></span> INACTIVE</span>
+              </div>
+              <div class="zero-click-stats">
+                <div class="zero-click-stat">
+                  <span>Blocked attack attempts</span>
+                  <strong id="zero-click-blocked">—</strong>
+                </div>
+                <div class="zero-click-stat">
+                  <span>Detected attack patterns</span>
+                  <strong id="zero-click-patterns">—</strong>
+                </div>
+              </div>
+              <div class="dry-run-row">
+                <div>
+                  <strong>Dry Run Mode</strong>
+                  <span id="dry-run-description">Actions are enforced in the simulator.</span>
+                </div>
+                <button class="button button-secondary" id="dry-run-toggle" type="button" aria-pressed="false">Enable Dry Run</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="gateway-page" id="gateway-monitoring" aria-labelledby="gateway-monitoring-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LIVE REQUEST MONITOR</p>
+              <h2 id="gateway-monitoring-title">Traffic inspection</h2>
+            </div>
+            <div class="monitor-controls">
+              <span class="monitoring-state is-stopped" id="monitoring-status"><span></span> STOPPED</span>
+              <button class="button button-primary" id="start-monitoring" type="button">Start Monitoring</button>
+              <button class="button button-secondary" id="stop-monitoring" type="button" disabled>Stop Monitoring</button>
+            </div>
+          </div>
+          <div class="gateway-monitor-grid">
+            <section class="panel inspector-panel" aria-labelledby="inspector-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">SAFE SIMULATOR</p>
+                  <h3 id="inspector-title">Inspect a request or response</h3>
+                </div>
+              </div>
+              <p class="panel-footnote inspector-disclaimer">This local simulator evaluates submitted text only. It does not proxy traffic, execute code, or connect to third-party services. Use test strings; raw content is never persisted.</p>
+              <form id="gateway-inspect-form" class="gateway-inspect-form">
+                <label for="gateway-direction">Traffic direction</label>
+                <select id="gateway-direction" name="direction">
+                  <option value="INCOMING">Incoming request</option>
+                  <option value="OUTGOING">Outgoing response</option>
+                </select>
+                <label for="gateway-content">Content to inspect</label>
+                <textarea id="gateway-content" name="content" maxlength="20000" required placeholder="Paste safe test text for policy evaluation…" rows="5"></textarea>
+                <div class="inspect-form-footer">
+                  <span id="inspect-mode-label">Enforcement mode</span>
+                  <button class="button button-primary" id="inspect-submit" type="submit">Inspect Content</button>
+                </div>
+              </form>
+              <div class="inspection-result" id="inspection-result" aria-live="polite">
+                <span>Inspection results will appear here. Request bodies are not stored in the audit database.</span>
+              </div>
+            </section>
+
+            <section class="panel monitor-feed-panel" aria-labelledby="monitor-feed-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">PERSISTED EVENT FEED</p>
+                  <h3 id="monitor-feed-title">Live activity</h3>
+                </div>
+                <span class="data-scope" id="monitor-feed-count">Loading…</span>
+              </div>
+              <div class="monitor-stats">
+                <div><span>Incoming</span><strong id="monitor-incoming">—</strong></div>
+                <div><span>Outgoing</span><strong id="monitor-outgoing">—</strong></div>
+                <div><span>Threats</span><strong id="monitor-threats">—</strong></div>
+                <div><span>Blocked</span><strong id="monitor-blocked">—</strong></div>
+                <div><span>Masked</span><strong id="monitor-masked">—</strong></div>
+              </div>
+              <div class="table-wrap monitor-table-wrap" tabindex="0" aria-label="Scrollable live gateway event feed">
+                <table class="audit-table gateway-table">
+                  <thead>
+                    <tr><th scope="col">Time</th><th scope="col">Direction</th><th scope="col">Policy</th><th scope="col">Severity</th><th scope="col">Action / Status</th></tr>
+                  </thead>
+                  <tbody id="monitor-rows"><tr><td class="table-message" colspan="5">Loading gateway events…</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="gateway-page" id="gateway-audit" aria-labelledby="gateway-audit-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">IMMUTABLE EVENT RECORDS</p>
+              <h2 id="gateway-audit-title">Gateway audit log</h2>
+            </div>
+            <div class="audit-actions">
+              <button class="button button-secondary" id="gateway-refresh-audit" type="button">Refresh</button>
+              <button class="button button-secondary" id="gateway-export-audit" type="button">Export CSV</button>
+            </div>
+          </div>
+          <section class="panel audit-panel">
+            <div class="gateway-audit-filters">
+              <label class="search-control gateway-search">
+                <span class="visually-hidden">Search gateway audit</span><span aria-hidden="true">⌕</span>
+                <input id="gateway-search" type="search" placeholder="Search policies, categories, IP…">
+              </label>
+              <label>Date from<input id="gateway-audit-start" type="date"></label>
+              <label>Date to<input id="gateway-audit-end" type="date"></label>
+              <label>Severity<select id="gateway-severity-filter"><option value="">All severity</option><option>CRITICAL</option><option>WARNING</option><option>INFO</option></select></label>
+              <label>Action<select id="gateway-action-filter"><option value="">All actions</option><option>BLOCK</option><option>MASK</option><option>ALLOW</option></select></label>
+              <label>Direction<select id="gateway-direction-filter"><option value="">Both directions</option><option>INCOMING</option><option>OUTGOING</option></select></label>
+              <span class="result-count" id="gateway-audit-count">Loading…</span>
+            </div>
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable gateway audit log">
+              <table class="audit-table gateway-table">
+                <thead>
+                  <tr><th scope="col">Time</th><th scope="col">Direction</th><th scope="col">Policy / Severity</th><th scope="col">Detected Content</th><th scope="col">Action</th><th scope="col">Client IP</th></tr>
+                </thead>
+                <tbody id="gateway-audit-rows"><tr><td class="table-message" colspan="6">Loading gateway audit…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="panel-footer">
+              <span id="gateway-audit-page">Latest persisted events. Sensitive values are always redacted.</span>
+              <div class="pagination-controls">
+                <button class="button button-quiet" id="gateway-audit-previous" type="button" disabled>Previous</button>
+                <button class="button button-quiet" id="gateway-audit-next" type="button" disabled>Next</button>
+              </div>
+            </div>
+          </section>
+          <p class="legacy-audit-link"><a href="#voice-audit">Open VoiceGuard call-event audit →</a></p>
+        </section>
+
+        <section class="gateway-page" id="gateway-analytics" aria-labelledby="gateway-analytics-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DATA-DRIVEN REPORTING</p>
+              <h2 id="gateway-analytics-title">Security analytics</h2>
+            </div>
+            <div class="analytics-range">
+              <label>From<input id="analytics-start" type="date"></label>
+              <label>To<input id="analytics-end" type="date"></label>
+              <label>Grouping<select id="analytics-grouping"><option value="daily">Daily</option><option value="weekly">Weekly</option></select></label>
+              <button class="button button-secondary" id="analytics-refresh" type="button">Apply range</button>
+            </div>
+          </div>
+          <div class="analytics-grid">
+            <section class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">THREAT ACTIVITY</p><h3>Attacks &amp; sensitive detections</h3></div></div>
+              <div class="chart-area" id="attacks-chart" aria-label="Attacks and sensitive detections chart"></div>
+            </section>
+            <section class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">REQUEST OUTCOMES</p><h3>Blocked vs allowed</h3></div></div>
+              <div class="chart-area" id="traffic-chart" aria-label="Blocked and allowed request chart"></div>
+            </section>
+            <section class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">EVENT SEVERITY</p><h3>Severity distribution</h3></div></div>
+              <div class="chart-area severity-chart" id="severity-chart" aria-label="Severity distribution chart"></div>
+            </section>
+            <section class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">POLICY EFFECTIVENESS</p><h3>Most triggered policies</h3></div></div>
+              <div class="chart-area policy-chart" id="policy-chart" aria-label="Most triggered policies chart"></div>
+            </section>
+          </div>
+          <div class="analytics-summary" id="analytics-summary" role="status">Analytics are based on persisted gateway inspection events.</div>
+        </section>
+
+        <section class="gateway-page" id="policies" aria-labelledby="policies-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">POLICY MANAGEMENT</p>
+              <h2 id="policies-title">Security policies</h2>
+            </div>
+            <button class="button button-primary" id="add-policy" type="button">＋ Add Policy</button>
+          </div>
+          <p class="policy-page-note">Policies are stored in SQLite and applied to every new inspection. Built-in detectors use fixed safe signatures; custom policies match a literal phrase without compiling user-supplied regular expressions.</p>
+          <div class="policy-list" id="policy-list" aria-live="polite">
+            <div class="policy-empty">Loading persisted security policies…</div>
+          </div>
+        </section>
+
+        <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="policy-dialog-title">
+          <form id="policy-form">
+            <div class="panel-heading">
+              <div><p class="eyebrow">POLICY CONFIGURATION</p><h2 id="policy-dialog-title">Add security policy</h2></div>
+              <button class="icon-button" id="policy-dialog-close" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <input id="policy-id" type="hidden">
+            <label for="policy-name">Policy name</label>
+            <input id="policy-name" name="name" maxlength="120" required>
+            <div class="policy-form-grid">
+              <label for="policy-category">Detection module<select id="policy-category" name="category" required>
+                <option value="email">Email detection</option><option value="phone">Phone detection</option><option value="password">Password detection</option><option value="api_key">API key detection</option><option value="sensitive_data">Sensitive data</option><option value="security_code">Security code analysis</option><option value="vulnerability">Vulnerability detection</option><option value="custom">Custom literal phrase</option>
+              </select></label>
+              <label for="policy-severity">Severity<select id="policy-severity" name="severity"><option>CRITICAL</option><option selected>WARNING</option><option>INFO</option></select></label>
+              <label for="policy-action">Action<select id="policy-action" name="action"><option>BLOCK</option><option>MASK</option><option selected>ALLOW</option></select></label>
+              <label class="policy-enabled-control"><input id="policy-enabled" name="enabled" type="checkbox" checked> Enabled</label>
+            </div>
+            <label for="policy-rule-value" id="policy-rule-label">Custom match phrase</label>
+            <input id="policy-rule-value" name="rule_value" maxlength="120" autocomplete="off">
+            <p class="form-help" id="policy-rule-help">Only required for custom literal-phrase policies. Regex patterns are not accepted.</p>
+            <label for="policy-description">Description</label>
+            <textarea id="policy-description" name="description" rows="3" maxlength="300"></textarea>
+            <p id="policy-form-error" role="alert"></p>
+            <div class="dialog-actions">
+              <button class="button button-secondary" id="policy-cancel" type="button">Cancel</button>
+              <button class="button button-primary" id="policy-save" type="submit">Save Policy</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="policy-dialog delete-dialog" id="delete-policy-dialog" aria-labelledby="delete-policy-title">
+          <div>
+            <p class="eyebrow">CONFIRM POLICY REMOVAL</p>
+            <h2 id="delete-policy-title">Delete this policy?</h2>
+            <p id="delete-policy-message">Existing audit events remain preserved.</p>
+            <div class="dialog-actions">
+              <button class="button button-secondary" id="delete-policy-cancel" type="button">Cancel</button>
+              <button class="button button-danger" id="delete-policy-confirm" type="button">Delete Policy</button>
+            </div>
+          </div>
+        </dialog>
+
+        <section class="view-section is-current" id="voice-overview" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SECURITY OVERVIEW</p>
+              <h2 id="overview-title">Operational snapshot</h2>
+            </div>
+            <span class="data-scope" id="overview-scope">Awaiting backend data</span>
+          </div>
+
+          <div class="metrics-grid" aria-label="VoiceGuard metrics">
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span>Total Calls</span>
+                <span class="metric-icon accent-blue" aria-hidden="true">▤</span>
+              </div>
+              <p class="metric-value" id="metric-calls">—</p>
+              <p class="metric-note">Not exposed by the current API</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span>Allowed Events</span>
+                <span class="metric-icon accent-green" aria-hidden="true">✓</span>
+              </div>
+              <p class="metric-value" id="metric-allowed">—</p>
+              <p class="metric-note">Count on the loaded audit page</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span>Blocked Events</span>
+                <span class="metric-icon accent-red" aria-hidden="true">⊘</span>
+              </div>
+              <p class="metric-value" id="metric-blocked">—</p>
+              <p class="metric-note">Count on the loaded audit page</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span>Security Violations</span>
+                <span class="metric-icon accent-orange" aria-hidden="true">⚠</span>
+              </div>
+              <p class="metric-value" id="metric-violations">—</p>
+              <p class="metric-note">Not separately classified by the API</p>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel threat-panel" id="voice-threat-monitoring" aria-labelledby="threat-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">LIVE MONITORING</p>
+                  <h2 id="threat-title">Threat monitoring</h2>
+                </div>
+                <span class="panel-live"><span class="status-dot"></span> AUTO-REFRESH · 15S</span>
+              </div>
+              <div class="threat-content">
+                <div class="threat-gauge" role="img" aria-label="Threat score unavailable">
+                  <div class="gauge-track">
+                    <div class="gauge-value" id="threat-score">—</div>
+                    <span class="gauge-caption">THREAT SCORE</span>
+                  </div>
+                  <span class="threat-level" id="threat-level">Unavailable</span>
+                </div>
+                <div class="threat-breakdown">
+                  <div class="breakdown-row">
+                    <span>Blocked on loaded audit page</span>
+                    <strong id="threat-blocked">—</strong>
+                  </div>
+                  <div class="breakdown-row">
+                    <span>Unauthorized tool attempts</span>
+                    <strong>Not classified</strong>
+                  </div>
+                  <div class="breakdown-row">
+                    <span>Sensitive tool violations</span>
+                    <strong>Not classified</strong>
+                  </div>
+                  <div class="breakdown-row">
+                    <span>Consent violations</span>
+                    <strong>Not classified</strong>
+                  </div>
+                  <p class="panel-footnote">
+                    The original call-event API does not provide a separate risk score.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel health-panel" id="health" aria-labelledby="health-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">SERVICE STATUS</p>
+                  <h2 id="health-title">System health</h2>
+                </div>
+                <span class="health-indicator is-checking" id="health-indicator">Checking</span>
+              </div>
+              <div class="health-list">
+                <div class="health-row">
+                  <span>Backend API</span>
+                  <strong id="health-api">Checking</strong>
+                </div>
+                <div class="health-row">
+                  <span>Database</span>
+                  <strong class="muted-value">Not reported</strong>
+                </div>
+                <div class="health-row">
+                  <span>Last successful check</span>
+                  <strong id="health-last-check">—</strong>
+                </div>
+                <div class="health-row">
+                  <span>Connection errors</span>
+                  <strong id="health-errors">0</strong>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel audit-panel" id="voice-audit" aria-labelledby="audit-title">
+            <div class="panel-heading audit-heading">
+              <div>
+                <p class="eyebrow">EVENT TRACE</p>
+                <h2 id="audit-title">Real-time audit log</h2>
+              </div>
+              <div class="audit-actions">
+                <label class="search-control">
+                  <span class="visually-hidden">Search audit logs</span>
+                  <span aria-hidden="true">⌕</span>
+                  <input id="audit-search" type="search" placeholder="Search events...">
+                </label>
+                <button class="button button-secondary" id="refresh-audit" type="button">Refresh logs</button>
+                <button class="button button-secondary" id="export-audit" type="button">Export CSV</button>
+              </div>
+            </div>
+            <div class="filter-row">
+              <label>
+                Decision
+                <select id="decision-filter">
+                  <option value="">All decisions</option>
+                  <option value="ALLOW">Allow</option>
+                  <option value="BLOCK">Block</option>
+                </select>
+              </label>
+              <label>
+                Audit entry type
+                <select id="event-type-filter">
+                  <option value="">All available types</option>
+                </select>
+              </label>
+              <span class="result-count" id="audit-result-count">Loading audit entries…</span>
+            </div>
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable audit log table">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Event ID</th>
+                    <th scope="col">Call ID</th>
+                    <th scope="col">Audit Entry Type</th>
+                    <th scope="col">Tool Name</th>
+                    <th scope="col">Decision</th>
+                    <th scope="col">Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-rows">
+                  <tr>
+                    <td class="table-message" colspan="7">Loading audit entries…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-footer">
+              <span id="audit-page-note">Showing the latest available audit page.</span>
+              <div class="pagination-controls">
+                <button class="button button-quiet" id="audit-previous" type="button" disabled>Previous</button>
+                <button class="button button-quiet" id="audit-next" type="button" disabled>Next</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="calls-grid">
+            <section class="panel call-panel" id="calls" aria-labelledby="calls-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">SESSION INSPECTION</p>
+                  <h2 id="calls-title">Call monitoring</h2>
+                </div>
+              </div>
+              <form class="call-lookup" id="call-lookup-form">
+                <label for="call-id-input">Call ID</label>
+                <div class="lookup-controls">
+                  <input id="call-id-input" name="call_id" type="search" placeholder="Enter a call ID" required>
+                  <button class="button button-primary" type="submit">Find call</button>
+                </div>
+              </form>
+              <div class="call-state" id="call-state" aria-live="polite">
+                <div class="empty-state">
+                  <span class="empty-state-icon" aria-hidden="true">⌕</span>
+                  <strong>No call selected</strong>
+                  <p>Enter a call ID or choose one from an audit entry to inspect its current state.</p>
+                </div>
+              </div>
+              <div class="call-details" id="call-details" hidden></div>
+            </section>
+
+            <section class="panel timeline-panel" aria-labelledby="timeline-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">SEQUENCE TRACE</p>
+                  <h2 id="timeline-title">Event activity</h2>
+                </div>
+                <span class="data-scope">Selected call / loaded audit entries</span>
+              </div>
+              <ol class="event-timeline" id="event-timeline">
+                <li class="timeline-empty">Call event history is not available until a call is selected.</li>
+              </ol>
+            </section>
+          </div>
+
+          <section class="panel unavailable-panel" id="voice-policies-unavailable" aria-labelledby="voice-policies-title">
+            <div>
+              <p class="eyebrow">POLICY VISIBILITY</p>
+              <h2 id="voice-policies-title">Voice call policies</h2>
+              <p>Gateway policy controls are available on the Security Policies page.</p>
+            </div>
+          </section>
+
+          <section class="panel unavailable-panel" id="settings" aria-labelledby="settings-title">
+            <div>
+              <p class="eyebrow">PREFERENCES</p>
+              <h2 id="settings-title">Settings</h2>
+              <p>
+                This backend does not expose general dashboard preferences.
+                Manage detection behavior in <a href="#policies">Security Policies</a>,
+                or use <a href="#gateway-overview">Dry Run Mode</a> on the Dashboard
+                to simulate actions without enforcing them.
+              </p>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>VoiceGuard · Safety monitoring for simulated voice-agent events</span>
+            <span>API-backed data only · No transcripts are collected</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
